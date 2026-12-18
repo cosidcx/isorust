@@ -1,0 +1,50 @@
+[
+  {
+    "opt": "3",
+    "entry": 87248,
+    "caller_rva": 84683,
+    "caller_size": 12,
+    "size": 393,
+    "skip": 87295,
+    "offset": 83152,
+    "build_id": 812,
+    "scopes": {
+      "whole-checksum": [
+        "native_probe -> serialize, length guard to packed EDI, or bypass to None block"
+      ]
+    },
+    "context_sha256": "28316ca63f352dc6b4f6fab5f5e654ca60052d6153811c3043e28b337594dedb"
+  },
+  {
+    "opt": "3",
+    "entry": 90864,
+    "caller_rva": 86736,
+    "caller_size": 15,
+    "size": 393,
+    "skip": 90911,
+    "offset": 86768,
+    "build_id": 812,
+    "scopes": {
+      "whole-checksum": [
+        "native_probe -> serialize, length guard to packed EDI, or bypass to None block"
+      ]
+    },
+    "context_sha256": "fe7f455815d14d9bd6348f0a7a21c9a3b2b48710a506d5a922ec23116bd2e9ef"
+  },
+  {
+    "opt": "3",
+    "entry": 90816,
+    "caller_rva": 86688,
+    "caller_size": 15,
+    "size": 393,
+    "skip": 90863,
+    "offset": 86720,
+    "build_id": 812,
+    "scopes": {
+      "whole-checksum": [
+        "native_probe -> serialize, length guard to packed EDI, or bypass to None block"
+      ]
+    },
+    "context_sha256": "f28bd2e194b5c3b2c1e931c13f9e0aed9f7a029b94462f06c327c3faa3f075cb"
+  }
+]

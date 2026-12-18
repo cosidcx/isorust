@@ -1,0 +1,27 @@
+IsoRust claims v1	Lean 4.36.0 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+
+claim	Palette.colour	675bcff6e4260c4d3ffa7e3344daf31cd73ce75a191d4e13b75bc277386a93d5	d01455b66f9a482f1bee4a3c71ba2740456cefe48cb3f71d40a175056fe2ff9f
+  "proposition"	760dfaab06fdd71a1cffdb0fa916cbc79a7752e67c5ecf9d9b239e2166ae9a09
+    ∀ (x0 : UInt8), IsoRust.sourceCall Tape.bytes "swatch" IsoRust.Ty.byte IsoRust.Ty.byte x0 = Option.some 1
+  "function swatch"	26d506a559a9987ac6a8dd74c606cb5071e087fac507b3dd2c17bdd0f8c92bfc
+    (Ty.byte) → Ty.byte
+
+claim	Palette.mark	094802f208ed4bbe77ce6f5bf4c9a6d8e44f1d9d8df970a1252533e474fe8de9	6a1a218ee8a392988aa292f6d4c653d8d65ed17bbeb17b1c454ba5ebc1d0f726
+  "proposition"	d7042c930d9aec30656e16117e8f983bd5c55ecf64ce27eb723bc4f4d10b0461
+    IsoRust.sourceConst Tape.bytes "MARK" IsoRust.Ty.byte = Option.some 33
+  "constant MARK"	5cbd256e43a02fb0716e55c06b2aaec5c980bfe9b4fc8488412c661a70b214f4
+    () → Ty.byte
+
+claim	Palette.next	2f98b1320ecfe2d7680c0bdf9bcd57bd7a244946447c2e28a8baa28cba181be1	b0eb9f2e6d2bfb56e7beac56ed0029fabc85c480cff3a1ecd32b004f8874e3c8
+  "proposition"	1524c81be8c8f27351fdd3d80d7cbd5ceeed2c737bb85d6dc382f66744dd87ae
+    ∀ (x0 : UInt8), IsoRust.sourceCall Tape.bytes "increment" IsoRust.Ty.byte IsoRust.Ty.byte x0 = Option.some (x0 + 1)
+  "function increment"	26d506a559a9987ac6a8dd74c606cb5071e087fac507b3dd2c17bdd0f8c92bfc
+    (Ty.byte) → Ty.byte
+
+claim	Palette.width	8c57841e7a2d519bdbb8adeebf02f8d076604ed8765c5da52f0b280ecb49dfda	e0523a162e9ac4d185b7fa77527818926a635f5f8c5934bf57dda92f9cbf91c2
+  "proposition"	509ed4baa27bd1562314106c84194373b4963ff3f72b749774066c849ed3c9d2
+    ∀ (x0 : UInt8) (x1 : Bool),
+      IsoRust.sourceCall Tape.bytes "marked_width" (IsoRust.Ty.byte.pair IsoRust.Ty.flag) IsoRust.Ty.word (x0, x1) =
+        Option.some (if x1 = Bool.true then if (x0 == 33) = Bool.true then 513 else 0 else 0)
+  "function marked_width"	b2d9c68ccb14d80a04de3a110c87105555756af72a74bb22030599a8842d5fc2
+    (Ty.byte, Ty.flag) → Ty.word

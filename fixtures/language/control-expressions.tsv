@@ -1,0 +1,48 @@
+bool	nested_if	if if a { b } else { c } && b { a } else { c }
+bool	else_if	if a { b } else if b { c } else { a }
+bool	else_if_chain	if a { b } else if b { false } else if c { a } else { true }
+bool	match_condition	if match x { 0u8 => a, _ => b, } && !c { b } else { a }
+bool	if_scrutinee	match if a { b } else { c } || b { true => c, false => a, }
+bool	block_condition	if { a || b } && c { !a } else { b }
+bool	nested_block_condition	if if { a || b } && c { b } else { c } && a { b } else { c }
+bool	two_if_operands	if a { b } else { c } || if b { a } else { !c }
+bool	two_match_operands	match a { true => b, false => c, } && match b { true => c, false => a, }
+bool	if_left_comparison	if a { x } else { y } < z
+bool	if_right_comparison	x < if a { y } else { z }
+bool	comparison_in_condition	x == if y < z { x } else { y }
+bool	match_right_comparison	x < match y < z { true => z, false => x, }
+bool	condition_control_comparison	if if a { x } else { y } < z { a } else { b }
+bool	control_comparison_logical	if match a { true => x, false => y, } < z && c { a } else { b }
+bool	match_arms	match (a,b) { (true,_) => if c { b } else { !b }, (_,_) => b, }
+bool	block_operands	if { a } && { b || c } { !a } else { c }
+bool	borrow_operand	a && **&&b || !*&c
+bool	wide_cast	(if a { 4294967296u64 } else { 1u64 } as u32) == 0u32
+bool	nested_cast	(match if a { x } else { y } < z { true => 4294967296u64, false => 1u64, } as u32) == 0u32
+u8	if_left_bits	if a { x } else { y } | z
+u8	if_right_bits	x & if y < z { y } else { z }
+u8	match_right_bits	x | match y & z { 0u8 => x, _ => z, }
+u8	match_postfix	match a { true => x, false => y, }.wrapping_add(z)
+u8	if_postfix	if a { x } else { y }.saturating_add(z)
+u8	if_projection	if a { (x,y) } else { (z,x) }.0
+u8	bitwise_if_pair	if a { x } else { y } ^ if c { x } else { z }
+u8	prefix_binary_amp	x & *&y
+u8	prefix_binary_double	x & **&&y
+u8	borrows_other_op	*(&x) | *&z
+u8	precedence	x | y ^ z & !x
+u8	block_then_comparison	if { x } < y { y } else { z }
+u8	let_in_arm	match a { true => { let t: u8 = x ^ z; t }, false => if b { y } else { z }, }
+bool	whole_if_or	if a { b } else { c } || a
+bool	or_in_else	if a { b } else { c || a }
+bool	commaless_block	match a { true => { b } false => !c, }
+bool	commaless_conditional	match a { true => if b { c } else { !c } false => b, }
+bool	commaless_match	match a { true => match b { true => c, false => a, } false => c, }
+bool	record_in_parentheses	if (ReviewPair { left: x, right: y }).left < z { b } else { c }
+u8	record_scrutinee	match if a { ReviewPair { left: x, right: y } } else { ReviewPair { left: z, right: x } } { ReviewPair { left: q, right: _ } => q, }
+u8	record_projection	(ReviewPair { left: x, right: z }).right & y
+u8	block_postfix	{ if a { x } else { y } }.wrapping_add(z)
+u8	ordered_arms	match (x, y) { (0u8, _) => z, (_, 0u8) => x, (_, _) => y, }
+u8	borrow_as_operand	*&x & *&y | *&z
+bool	else_if_postfix	if a { x } else if b { y } else { z }.saturating_add(1u8) < z
+u8	signed_arm_after_block	match if a { -1i8 } else { 0i8 } { 0i8 => { x } -1i8 => y, _ => z, }
+bool	prefix_control	!if a { b } else if c { a } else { b } && c
+bool	cast_then_method	(if a { 4294967295u64 } else { 1u64 } as u32).wrapping_add(1u32) == 0u32

@@ -1,0 +1,91 @@
+{
+"schema":1,
+"lean":"Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+"rustc":"rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+"source_sha256":"53ae98a7605c2e8eba8b8da06028ba0b463ddaa07398a9e099b87e6a567a7f4f",
+"sdk_lean_library_sha256":"a534277febe3f0202687393f9b14b5c4246d67d88b45412ada1906c7586a051f",
+"sdk_audited_primitives_sha256":"5e19760795c4d29816dd88f58d9bd6baa0cd531b24b16ddd40bdfe8ba0a16fb6",
+"inputs":[],
+"locked":true,
+"claims":[
+{"fingerprint":"675bcff6e4260c4d3ffa7e3344daf31cd73ce75a191d4e13b75bc277386a93d5","claim":{"unavailable_definitions": [],
+ "source_signature":
+ "(x : UInt8) :\n    IsoRust.sourceCall Tape.bytes \"swatch\" .byte .byte x = some 1",
+ "proposition":
+ "∀ (x : UInt8), IsoRust.sourceCall Tape.bytes \"swatch\" IsoRust.Ty.byte IsoRust.Ty.byte x = Option.some 1",
+ "no_source_function": false,
+ "name": "Palette.colour",
+ "interfaces":
+ {"unresolved": [], "layouts": [], "functions": ["swatch"], "constants": []},
+ "definitions": [],
+ "binders":
+ [{"type": "UInt8",
+   "source": "(x : UInt8)",
+   "name": "x",
+   "kind": "variable",
+   "interfaces":
+   {"unresolved": [], "layouts": [], "functions": [], "constants": []},
+   "binding": "explicit"}],
+ "axioms": ["Classical.choice", "Quot.sound", "propext"]}},
+{"fingerprint":"094802f208ed4bbe77ce6f5bf4c9a6d8e44f1d9d8df970a1252533e474fe8de9","claim":{"unavailable_definitions": [],
+ "source_signature":
+ ": IsoRust.sourceConst Tape.bytes \"MARK\" .byte = some 33",
+ "proposition":
+ "IsoRust.sourceConst Tape.bytes \"MARK\" IsoRust.Ty.byte = Option.some 33",
+ "no_source_function": true,
+ "name": "Palette.mark",
+ "interfaces":
+ {"unresolved": [], "layouts": [], "functions": [], "constants": ["MARK"]},
+ "definitions": [],
+ "binders": [],
+ "axioms": ["Classical.choice", "Quot.sound", "propext"]}},
+{"fingerprint":"2f98b1320ecfe2d7680c0bdf9bcd57bd7a244946447c2e28a8baa28cba181be1","claim":{"unavailable_definitions": [],
+ "source_signature":
+ "(x : UInt8) :\n    IsoRust.sourceCall Tape.bytes \"increment\" .byte .byte x = some (x + 1)",
+ "proposition":
+ "∀ (x : UInt8), IsoRust.sourceCall Tape.bytes \"increment\" IsoRust.Ty.byte IsoRust.Ty.byte x = Option.some (x + 1)",
+ "no_source_function": false,
+ "name": "Palette.next",
+ "interfaces":
+ {"unresolved": [], "layouts": [], "functions": ["increment"], "constants": []},
+ "definitions": [],
+ "binders":
+ [{"type": "UInt8",
+   "source": "(x : UInt8)",
+   "name": "x",
+   "kind": "variable",
+   "interfaces":
+   {"unresolved": [], "layouts": [], "functions": [], "constants": []},
+   "binding": "explicit"}],
+ "axioms": ["Classical.choice", "Quot.sound", "propext"]}},
+{"fingerprint":"8c57841e7a2d519bdbb8adeebf02f8d076604ed8765c5da52f0b280ecb49dfda","claim":{"unavailable_definitions": [],
+ "source_signature":
+ "(x : UInt8) (enabled : Bool) :\n    IsoRust.sourceCall Tape.bytes \"marked_width\" (.pair .byte .flag) .word (x, enabled) =\n      some (if enabled then (if x == 33 then 513 else 0) else 0)",
+ "proposition":
+ "∀ (x : UInt8) (enabled : Bool),\n  IsoRust.sourceCall Tape.bytes \"marked_width\" (IsoRust.Ty.byte.pair IsoRust.Ty.flag) IsoRust.Ty.word (x, enabled) =\n    Option.some (if enabled = Bool.true then if (x == 33) = Bool.true then 513 else 0 else 0)",
+ "no_source_function": false,
+ "name": "Palette.width",
+ "interfaces":
+ {"unresolved": [],
+  "layouts": [],
+  "functions": ["marked_width"],
+  "constants": []},
+ "definitions": [],
+ "binders":
+ [{"type": "UInt8",
+   "source": "(x : UInt8)",
+   "name": "x",
+   "kind": "variable",
+   "interfaces":
+   {"unresolved": [], "layouts": [], "functions": [], "constants": []},
+   "binding": "explicit"},
+  {"type": "Bool",
+   "source": "(enabled : Bool)",
+   "name": "enabled",
+   "kind": "variable",
+   "interfaces":
+   {"unresolved": [], "layouts": [], "functions": [], "constants": []},
+   "binding": "explicit"}],
+ "axioms": ["Classical.choice", "Quot.sound", "propext"]}}
+]
+}

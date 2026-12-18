@@ -1,0 +1,6 @@
+/target/
+/fixtures/cargo-consumer/target/
+*.olean
+*.olean.*
+*.ir
+__pycache__/

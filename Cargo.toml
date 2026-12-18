@@ -1,0 +1,14 @@
+[package]
+name = "isorust-build"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.89"
+publish = false
+
+[dependencies]
+isorust-fingerprint = {path="fingerprint"}
+
+[workspace]
+members = ["fingerprint", "primitives", "samples/legacy", "samples/overlay", "samples/frame", "samples/pcg32", "samples/pen-color"]
+resolver = "2"

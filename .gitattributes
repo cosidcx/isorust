@@ -1,0 +1,4 @@
+# Preserve the exact bytes used by the source gate and the ELF verifier.
+* -text
+release/** linguist-vendored
+release/native_probe binary

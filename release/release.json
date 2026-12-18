@@ -1,0 +1,19 @@
+{
+  "body_offset": 86720,
+  "body_sha256": "fcaec3b6200181ac03ba32d72ed9085a20de13ca2cdd91c89180e5dd9bf16d96",
+  "body_size": 393,
+  "caller_offset": 82592,
+  "caller_rva": 86688,
+  "caller_size": 15,
+  "checked_rs_sha256": "741021eb90f3d0c74deac2989fa309f7f25a6daf9acfc0b1c420fbac24a67b0b",
+  "elf_sha256": "69a0202212bd2686623070875c0eb03fefc9ed9adabbf6a6acb5c11489ccc61a",
+  "entry_rva": 90816,
+  "format": "isorust-frame-release-v1",
+  "got_rva": 356704,
+  "rela_offset": 14456,
+  "return_rva": 86703,
+  "skip_rva": 90863,
+  "stop_rva": 91209,
+  "theorem": "FrameCall.certified",
+  "verifier_sha256": "186ae7086698d8ece1f2be8a98e7073315e9443b7d8274b9d9374a3bcad2b8eb"
+}

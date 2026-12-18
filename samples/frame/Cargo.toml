@@ -1,0 +1,11 @@
+[package]
+name = "isorust-frame"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+iso_primitives = {path="../../primitives"}
+[build-dependencies]
+isorust-build = {path="../.."}
